@@ -1,5 +1,5 @@
-import 'package:facebook/Home/login_screen.dart';
-import 'package:facebook/Home/HomeScreen.dart';
+import 'package:facebook/screens/login_screen.dart';
+import 'package:facebook/screens/HomeScreen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,7 +11,12 @@ class FaceBook extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: FacebookHomeScreen(),
+      // home: LoginScreen(),
+      routes: {
+        LoginScreen.routName: (context) => LoginScreen(),
+        HomeScreen.routName: (context) => HomeScreen(),
+      },
+      initialRoute: LoginScreen.routName,
     );
   }
 }

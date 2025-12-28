@@ -1,14 +1,14 @@
-import 'package:facebook/Home/HomeScreen.dart';
+import 'package:facebook/screens/HomeScreen.dart';
 import 'package:flutter/material.dart';
 
-class FacebookLoginScreen extends StatefulWidget {
-  const FacebookLoginScreen({Key? key}) : super(key: key);
-
+class LoginScreen extends StatefulWidget {
+  // const FacebookLoginScreen({Key? key}) : super(key: key);
+  static const String routName = 'login_screen';
   @override
-  State<FacebookLoginScreen> createState() => _FacebookLoginScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -117,8 +117,7 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                 height: 48,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Handle login
-                    FacebookHomeScreen();
+                    Navigator.of(context).pushNamed(HomeScreen.routName);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xff1877F2),
